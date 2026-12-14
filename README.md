@@ -1,58 +1,257 @@
-# ML Studio Pro — Ready-to-run project
+# 🤖 ML Studio Pro
+### Intelligent AutoML & Machine Learning Platform
 
-A Streamlit tabular machine-learning application with dataset inspection, EDA, preprocessing, manual training, clustering, AutoML, batch prediction, evaluation and permutation importance.
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Streamlit](https://img.shields.io/badge/Framework-Streamlit-red)
+![Machine Learning](https://img.shields.io/badge/Domain-Machine%20Learning-orange)
+![Status](https://img.shields.io/badge/Status-Active-success)
 
-## Requirements
-- Python 3.10–3.12 recommended
-- Windows, macOS or Linux
+**ML Studio Pro** is an interactive machine learning platform built with Python and Streamlit. It helps users explore datasets, preprocess data, train and compare machine learning models, evaluate performance, and understand model predictions through explainability techniques.
 
-## Windows setup
+The platform aims to simplify the end-to-end machine learning workflow through a user-friendly interface.
 
-Open PowerShell in the project folder:
+---
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+## 🚀 Key Features
+
+### 1. 📂 Dataset Manager
+- Upload CSV and Excel datasets.
+- Preview datasets.
+- Inspect rows and columns.
+- Identify missing values and duplicate records.
+
+### 2. 📊 Exploratory Data Analysis
+- Statistical summaries.
+- Data distribution analysis.
+- Correlation analysis.
+- Visual exploration of features.
+
+### 3. ⚙️ Data Preprocessing
+- Handle missing values.
+- Encode categorical features.
+- Scale numerical features.
+- Prepare datasets for machine learning.
+
+### 4. 🧠 Model Training
+- Train classification models.
+- Train regression models.
+- Compare machine learning algorithms.
+- Evaluate model performance.
+
+### 5. ⚡ Universal AutoML
+- Automatic task detection.
+- Compare multiple algorithms.
+- Cross-validation for model selection.
+- Independent holdout evaluation.
+- Select the best-performing candidate.
+- Save the final trained model.
+
+### 6. 🔍 Clustering
+- Explore unsupervised learning.
+- Perform clustering analysis.
+- Identify patterns in datasets.
+
+### 7. 🎯 Prediction Engine
+- Generate predictions using trained models.
+- Support prediction workflows for new data.
+- Save and reuse trained models.
+
+### 8. 📈 Model Evaluation
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+- MAE
+- RMSE
+- R² Score
+
+### 9. 🔬 Explainable AI
+- Understand feature importance.
+- Explore how input features influence model predictions.
+- Use permutation importance for model interpretation.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Frontend | Streamlit |
+| Data Processing | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn |
+| Gradient Boosting | XGBoost |
+| Model Evaluation | Scikit-learn Metrics |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
+
+---
+
+## 🏗️ Project Architecture
+
+```text
+              ML STUDIO PRO
+                    |
+                    v
+             Dataset Upload
+                    |
+                    v
+          Data Exploration (EDA)
+                    |
+                    v
+             Preprocessing
+                    |
+                    v
+           Problem Type Detection
+                    |
+             +------+------+
+             |             |
+             v             v
+       Classification   Regression
+             |             |
+             +------+------+
+                    |
+                    v
+              Model Training
+                    |
+                    v
+                AutoML
+                    |
+                    v
+           Cross-Validation
+                    |
+                    v
+         Independent Holdout Test
+                    |
+                    v
+             Model Evaluation
+                    |
+                    v
+            Explainable AI
+                    |
+                    v
+           Prediction & Saving
+```
+
+---
+
+## 💻 Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or higher
+- Git
+- VS Code (recommended)
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/yashwanth86868/ML-Studio-Pro.git
+```
+
+### Step 2: Navigate to the project directory
+
+```bash
+cd ML-Studio-Pro
+```
+
+### Step 3: Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### Step 4: Activate the environment
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Linux/macOS:
+
+```bash
+source venv/bin/activate
+```
+
+### Step 5: Install dependencies
+
+```bash
 pip install -r requirements.txt
-python -m streamlit run app.py
 ```
 
-If PowerShell blocks activation, run Streamlit using:
+### Step 6: Run the application
 
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py
+```bash
+streamlit run app.py
 ```
 
-## First AutoML run
-1. Open **AutoML**.
-2. Upload a CSV or XLSX file.
-3. Select the target column.
-4. Confirm Classification or Regression. The automatic suggestion is only a heuristic.
-5. Click **Run AutoML**.
-6. Review cross-validation results and the independent holdout test metrics.
-7. Download the saved model bundle if required.
+The application will open in your browser.
 
-## Important modelling notes
-- Identifier columns with common names such as `Loan_ID`, `id`, `user_id`, and `customer_id` are excluded from features. Review this rule for your own data.
-- Preprocessing is fitted inside each model pipeline and therefore inside each cross-validation fold.
-- The holdout set is used once for final evaluation after cross-validation selects an algorithm. Avoid repeatedly tuning against the same holdout set.
-- The saved deployment pipeline is refitted on all labelled rows after holdout evaluation. The reported holdout metrics come from the separate pre-refit test pipeline.
-- This project is for learning and prototyping. Do not use predictions as the sole basis for real loan decisions. Check fairness, privacy, regulatory and domain requirements.
-- Datetime columns are not automatically engineered. Convert them into suitable numeric/categorical features or remove them before training.
-- Very high-cardinality text columns and free-form text need specialised processing and are not automatically handled as NLP.
-- Classification task detection is heuristic. Always verify the suggested task in the UI.
-- KNN and SVM can be slow on large datasets; reduce rows or configure models appropriately.
+---
 
-## Saved models
-Model bundles are written under `models/`. Do not load model files from untrusted sources.
+## 📸 Application Screenshots
 
+Screenshots will be added here to demonstrate:
 
-## Universal AutoML notes
+- Home Dashboard
+- Dataset Manager
+- Data Analysis
+- Preprocessing
+- Model Training
+- Universal AutoML
+- Model Evaluation
+- Explainable AI
 
-- Upload CSV or XLSX datasets and select the target column.
-- Text/category/boolean targets are suggested as classification. Numeric targets are suggested as regression by default; numeric-coded classes can be selected manually in the task control.
-- AutoML selects algorithms using cross-validation on the training partition and reports final metrics on a separate holdout partition. The saved deployment pipeline is then refitted on all labelled rows.
-- Very small datasets trigger warnings. A dataset with only 10 rows can technically run, but a 2-row holdout is far too small for a reliable estimate. Collect substantially more representative rows before relying on predictions.
-- Regression results include actual-versus-predicted values, absolute error, percentage error (undefined when actual value is zero), a scatter plot, residual plot, and downloadable CSV.
-- Datetime feature columns must be converted into useful numeric or categorical features before training.
+---
+
+## 🧪 Testing
+
+Run the test suite using:
+
+```bash
+pytest -q
+```
+
+---
+
+## 📌 Important Notes
+
+- Model performance depends on dataset quality, size, and feature selection.
+- Very small datasets can produce unstable evaluation metrics.
+- Numeric targets generally default to regression; classification can be selected manually when appropriate.
+- Datetime columns may require feature engineering before model training.
+- Cross-validation and independent holdout evaluation are used to help reduce overfitting during model selection.
+
+---
+
+## 🔮 Future Improvements
+
+- Advanced hyperparameter optimization.
+- More machine learning algorithms.
+- Improved automatic feature engineering.
+- Advanced explainability with SHAP.
+- Model deployment through REST APIs.
+- Model monitoring and performance tracking.
+- Cloud deployment.
+- Enhanced dataset validation.
+
+---
+
+## 👨‍💻 Author
+
+**Yashwanth Balija**
+
+Aspiring AI Engineer | Machine Learning | Generative AI | Python
+
+GitHub: [@yashwanth86868](https://github.com/yashwanth86868)
+
+---
+
+## ⭐ Support
+
+If you find this project interesting, consider giving the repository a ⭐ on GitHub.
+
+**Built with Python, Machine Learning, and Streamlit.**
